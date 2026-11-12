@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 8</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .container {
+      background: white;
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    .miniaturas img {
+      width: 100px;
+      height: 70px;
+      object-fit: cover;
+      margin: 5px;
+      border-radius: 5px;
+    }
+
+    .destaque {
+      width: 100%;
+      max-width: 400px;
+      height: 250px;
+      object-fit: cover;
+      margin-top: 15px;
+      border-radius: 8px;
+    }
+
+    button {
+      padding: 8px 12px;
+      margin: 5px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h3>Galeria de Imagens</h3>
+
+    <div class="miniaturas">
+      <img src="https://static.escolakids.uol.com.br/2025/12/montanha-tatra-na-polonia-parte-da-cordilheira-dos-carpatos.jpg" alt="Montanhas">
+      <img src="https://cdn.api.wine-locals.com/vivars/images/medium_VALE_DO_TAQUARI_1_d8d8456202.webp" alt="Vale e Rio">
+      <img src="https://m.media-amazon.com/images/I/5199lW1vnIL._AC_UF894,1000_QL80_.jpg" alt="Mar e Céu">
+    </div>
+
+    <div>
+      <button onclick="selecionarImagem('https://static.escolakids.uol.com.br/2025/12/montanha-tatra-na-polonia-parte-da-cordilheira-dos-carpatos.jpg', 'Montanhas')">Imagem 1</button>
+      <button onclick="selecionarImagem('https://cdn.api.wine-locals.com/vivars/images/medium_VALE_DO_TAQUARI_1_d8d8456202.webp', 'Vale e Rio')">Imagem 2</button>
+      <button onclick="selecionarImagem('https://m.media-amazon.com/images/I/5199lW1vnIL._AC_UF894,1000_QL80_.jpg', 'Mar e Céu')">Imagem 3</button>
+    </div>
+
+    <img id="imgPrincipal" class="destaque" src="https://static.escolakids.uol.com.br/2025/12/montanha-tatra-na-polonia-parte-da-cordilheira-dos-carpatos.jpg" alt="Principal">
+    <p>Imagem selecionada: <strong id="nomeImagem">Montanhas</strong></p>
+  </div>
+
+  <script>
+    function selecionarImagem(caminho, nome) {
+      document.getElementById("imgPrincipal").src = caminho;
+      document.getElementById("nomeImagem").textContent = nome;
+    }
+  </script>
+  
+</body>
+</html>
