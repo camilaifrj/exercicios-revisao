@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 9</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .container {
+      background: white;
+      max-width: 550px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #f8fafc;
+      margin: 8px 0;
+      padding: 10px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h3>Controle de Estoque</h3>
+    <input type="text" id="nome" placeholder="Produto">
+    <input type="number" id="qtd" placeholder="Quantidade">
+    <input type="number" id="preco" placeholder="Preço (R$)" step="0.01">
+    <br>
+    <button onclick="cadastrarProduto()">Cadastrar</button>
+
+    <h4>Valor Total do Estoque: R$ <span id="valorTotal">0.00</span></h4>
+    <ul id="listaEstoque"></ul>
+  </div>
+
+  <script>
+    let totalEstoque = 0;
+
+    function atualizarTotal() {
+      document.getElementById("valorTotal").textContent = totalEstoque.toFixed(2);
+    }
+
+    function cadastrarProduto() {
+      const inputNome = document.getElementById("nome");
+      const inputQtd = document.getElementById("qtd");
+      const inputPreco = document.getElementById("preco");
+
+      const nome = inputNome.value.trim();
+      const qtd = parseInt(inputQtd.value);
+      const preco = parseFloat(inputPreco.value);
+
+      if (nome === "" || isNaN(qtd) || isNaN(preco) || qtd <= 0 || preco < 0) {
+        alert("Preencha os dados corretamente!");
+        return;
+      }
+
+      const subtotal = qtd * preco;
+      totalEstoque += subtotal;
+      atualizarTotal();
+
+      const lista = document.getElementById("listaEstoque");
+      const li = document.createElement("li");
+      li.textContent = `${nome} | Qtd: ${qtd} | Unit: R$ ${preco.toFixed(2)} | Subtotal: R$ ${subtotal.toFixed(2)} `;
+
+      const btnExcluir = document.createElement("button");
+      btnExcluir.textContent = "Excluir";
+      btnExcluir.onclick = function() {
+        totalEstoque -= subtotal;
+        atualizarTotal();
+        li.remove();
+      };
+
+      li.appendChild(btnExcluir);
+      lista.appendChild(li);
+
+      inputNome.value = "";
+      inputQtd.value = "";
+      inputPreco.value = "";
+    }
+  </script>
+  
+</body>
+</html>
