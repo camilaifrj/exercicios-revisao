@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 1</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      text-align: center;
+      padding: 30px;
+      }
+
+    .container {
+      background: white;
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+      }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      cursor: pointer;
+      }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Contador</h1>
+    <h3><span id="contador">0</span></h3>
+    <br>
+    <button id="btnInc" onclick="incrementar()">Incrementar</button>
+    <button id="btnDec" onclick="decrementar()">Decrementar</button>
+    <button id="btnZer" onclick="zerar()">Zerar</button>
+  </div>
+
+  <script>
+    let valorContador = 0;
+
+    const elementoContador = document.getElementById("contador");
+
+    function atualizar() {
+      elementoContador.textContent = valorContador;
+    } 
+
+    function incrementar() {
+      valorContador++;
+      atualizar();
+    }
+
+    function decrementar() {
+      valorContador--;
+      atualizar();
+    }
+
+    function zerar() {
+      valorContador = 0;
+      atualizar();
+    }
+  </script>
+
+</body>
+</html>
