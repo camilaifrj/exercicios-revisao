@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 3</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .container {
+      background: white;
+      max-width: 400px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    input, button {
+      padding: 10px;
+      margin: 5px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h3>Verificador de idade</h3>
+    <input type="number" id="idade" placeholder="Digite sua idade">
+    <button onclick="verificar()">Verificar</button>
+    <p id="resultado"></p>
+  </div>
+
+  <script>
+    function verificar() {
+      const idadeInput = document.getElementById("idade").value;
+      const resultado = document.getElementById("resultado");
+
+      if (idadeInput.trim() === "") {
+        resultado.textContent = "Por favor, informe a sua idade.";
+        return;
+      }
+
+      const idade = Number(idadeInput);
+
+      if (idade >= 18) {
+        resultado.textContent = "Você é maior de idade!!";
+      } else {
+        resultado.textContent = "Você é menor de idade!!";
+      }
+    }
+  </script>
+</body>
+</html>
