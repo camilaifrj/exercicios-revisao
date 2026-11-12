@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 2</title>
+  <style>
+    body {
+      text-align: center;
+      padding: 30px;
+      }
+
+    button {
+      padding: 10px 15px;
+      margin: 5px;
+      cursor: pointer;
+      }
+  </style>
+</head>
+<body>
+
+  <h3 id="t">Título</h3>
+
+  <p id="p">Parágrafo</p>
+
+  <button id="btn" onclick="mudar()">Botão</button>
+
+  <script>
+    function mudar() {
+      document.getElementsByTagName("h3")[0].innerHTML = "Hello World!";
+      document.getElementsByTagName("p")[0].innerHTML = "Lorem ipsum dolor sit amet consectetur adipiscing elit id, curae phasellus est natoque vehicula venenatis aliquam pellentesque, non mauris hendrerit turpis nostra consequat imperdiet. Magnis odio consectetur etiam nullam vehicula parturient penatibus a egestas himenaeos ante bibendum pulvinar mi, torquent velit tempus ullamcorper proin malesuada molestie tellus eros semper quis ut.";
+      document.getElementsByTagName("button")[0].innerHTML = "Alguma coisa mudou...";
+    } 
+  </script>
+
+</body>
+</html>
