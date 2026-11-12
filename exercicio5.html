@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 5</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .container {
+      background: white;
+      max-width: 450px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    input, button {
+      padding: 8px 12px;
+      margin: 5px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin: 10px 0;
+      padding: 8px;
+      background: #f8fafc;
+      border-radius: 5px;
+    }
+
+    .comprado {
+      text-decoration: line-through;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h3>Lista de Compras</h3>
+    <input type="text" id="produto" placeholder="Nome do produto">
+    <button onclick="adicionarProduto()">Adicionar</button>
+    <ul id="listaCompras"></ul>
+  </div>
+
+  <script>
+    function adicionarProduto() {
+      const input = document.getElementById("produto");
+      const nomeProduto = input.value.trim();
+
+      if (nomeProduto === "") return;
+
+      const lista = document.getElementById("listaCompras");
+      const li = document.createElement("li");
+
+      const span = document.createElement("span");
+      span.textContent = nomeProduto + " ";
+
+      const btnComprado = document.createElement("button");
+      btnComprado.textContent = "Comprado";
+      btnComprado.onclick = function() {
+        span.classList.toggle("comprado");
+      };
+
+      const btnExcluir = document.createElement("button");
+      btnExcluir.textContent = "Excluir";
+      btnExcluir.onclick = function() {
+        li.remove();
+      };
+
+      li.appendChild(span);
+      li.appendChild(btnComprado);
+      li.appendChild(btnExcluir);
+      lista.appendChild(li);
+
+      input.value = "";
+    }
+  </script>
+  
+</body>
+</html>
