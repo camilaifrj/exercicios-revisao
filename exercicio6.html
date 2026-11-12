@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 6</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .container {
+      background: white;
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    input {
+      display: block;
+      width: 90%;
+      margin: 8px auto;
+      padding: 8px;
+    }
+
+    button {
+      padding: 8px 15px;
+      margin: 5px;
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      text-align: left;
+    }
+
+    li {
+      background: #f8fafc;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h3>Cadastro de Contatos</h3>
+    <input type="text" id="nome" placeholder="Nome">
+    <input type="text" id="telefone" placeholder="Telefone">
+    <input type="email" id="email" placeholder="E-mail">
+    <button onclick="cadastrar()">Cadastrar</button>
+
+    <ul id="listaContatos"></ul>
+  </div>
+
+  <script>
+    function cadastrar() {
+      const nome = document.getElementById("nome");
+      const telefone = document.getElementById("telefone");
+      const email = document.getElementById("email");
+
+      if (nome.value.trim() === "" || telefone.value.trim() === "" || email.value.trim() === "") {
+        alert("Preencha todos os campos!!");
+        return;
+      }
+
+      const lista = document.getElementById("listaContatos");
+      const li = document.createElement("li");
+
+      li.innerHTML = `<strong>Nome:</strong> ${nome.value} | <strong>Tel:</strong> ${telefone.value} | <strong>E-mail:</strong> ${email.value} `;
+
+      const btnExcluir = document.createElement("button");
+      btnExcluir.textContent = "Excluir";
+      btnExcluir.onclick = function() {
+        li.remove();
+      };
+
+      li.appendChild(btnExcluir);
+      lista.appendChild(li);
+
+      nome.value = "";
+      telefone.value = "";
+      email.value = "";
+    }
+  </script>
+  
+</body>
+</html>
