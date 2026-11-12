@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Exercício 7</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .container {
+      background: white;
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    input, button {
+      padding: 8px;
+      margin: 5px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      background: #f8fafc;
+      margin: 8px 0;
+      padding: 8px;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h3>Controle de Notas</h3>
+    <input type="text" id="aluno" placeholder="Nome do aluno">
+    <input type="number" id="nota" placeholder="Nota (0 a 10)" step="0.1">
+    <button onclick="adicionarNota()">Adicionar</button>
+
+    <h4>Média da turma: <span id="media">0.0</span></h4>
+    <ul id="listaAlunos"></ul>
+  </div>
+
+  <script>
+    let notas = [];
+
+    function atualizarMedia() {
+      const spanMedia = document.getElementById("media");
+      if (notas.length === 0) {
+        spanMedia.textContent = "0.0";
+        return;
+      }
+
+      let soma = 0;
+      for (let i = 0; i < notas.length; i++) {
+        soma += notas[i];
+      }
+      spanMedia.textContent = (soma / notas.length).toFixed(1);
+    }
+
+    function adicionarNota() {
+      const inputAluno = document.getElementById("aluno");
+      const inputNota = document.getElementById("nota");
+
+      const nome = inputAluno.value.trim();
+      const valorNota = parseFloat(inputNota.value);
+
+      if (nome === "" || isNaN(valorNota)) {
+        alert("Preencha o nome e uma nota válida.");
+        return;
+      }
+
+      const situacao = valorNota >= 6 ? "Aprovado" : "Reprovado";
+      notas.push(valorNota);
+
+      const lista = document.getElementById("listaAlunos");
+      const li = document.createElement("li");
+      li.textContent = `${nome} - Nota: ${valorNota} (${situacao}) `;
+
+      const btnExcluir = document.createElement("button");
+      btnExcluir.textContent = "Excluir";
+      btnExcluir.onclick = function() {
+        const index = notas.indexOf(valorNota);
+        if (index > -1) {
+          notas.splice(index, 1);
+        }
+        li.remove();
+        atualizarMedia();
+      };
+
+      li.appendChild(btnExcluir);
+      lista.appendChild(li);
+
+      atualizarMedia();
+      inputAluno.value = "";
+      inputNota.value = "";
+    }
+  </script>
+  
+</body>
+</html>
